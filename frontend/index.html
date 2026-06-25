@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SOC Copilot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="sidebar">
+    <div class="logo"> SOC HELPER </div>
+    <nav>
+      <button type="button" class="nav-btn active" onclick="showTab('alert', this)">🚨 Alert Triage</button>
+      <button type="button" class="nav-btn" onclick="showTab('log', this)">📋 Log Analyzer</button>
+      <button type="button" class="nav-btn" onclick="showTab('ip', this)">🌐 IP Lookup</button>
+      <button type="button" class="nav-btn" onclick="showTab('hash', this)">🔐 Hash Generator</button>
+      <button type="button" class="nav-btn" onclick="showTab('reference', this)">📖 Quick Reference</button>
+      <button type="button" class="nav-btn" onclick="showTab('shift', this)">🕐 Shift Tracker</button>
+    </nav>
+  </div>
+
+  <div class="main">
+
+    <div id="alert" class="tab active">
+      <h2>🚨 Alert Triage</h2>
+      <p class="subtitle">Paste a security alert and get instant analysis</p>
+      <textarea id="alertInput" placeholder="e.g. Multiple failed login attempts from IP 192.168.1.105..."></textarea>
+      <button type="button" class="btn" onclick="analyzeAlert()">Analyze Alert</button>
+      <div id="alertResult" class="result hidden"></div>
+    </div>
+
+    <div id="log" class="tab">
+      <h2>📋 Log Analyzer</h2>
+      <p class="subtitle">Paste a log entry to detect suspicious activity</p>
+      <textarea id="logInput" placeholder="Paste your log entry here..."></textarea>
+      <button type="button" class="btn" onclick="analyzeLog()">Analyze Log</button>
+      <div id="logResult" class="result hidden"></div>
+    </div>
+
+    <div id="ip" class="tab">
+      <h2>🌐 IP Lookup</h2>
+      <p class="subtitle">Get location and ISP info for any IP address</p>
+      <input type="text" id="ipInput" placeholder="e.g. 8.8.8.8" />
+      <button type="button" class="btn" onclick="lookupIP()">Lookup IP</button>
+      <div id="ipResult" class="result hidden"></div>
+    </div>
+
+    <div id="hash" class="tab">
+      <h2>🔐 Hash Generator</h2>
+      <p class="subtitle">Generate MD5, SHA1 and SHA256 hashes instantly</p>
+      <input type="text" id="hashInput" placeholder="Enter text to hash..." />
+      <button type="button" class="btn" onclick="generateHash()">Generate Hash</button>
+      <div id="hashResult" class="result hidden"></div>
+    </div>
+
+    <div id="reference" class="tab">
+      <h2>📖 Quick Reference</h2>
+      <p class="subtitle">Common ports, severity levels and attack types</p>
+      <button type="button" class="btn" onclick="loadReference()">Load Reference</button>
+      <div id="referenceResult" class="result hidden"></div>
+    </div>
+
+    <div id="shift" class="tab">
+      <h2>🕐 Shift Tracker</h2>
+      <p class="subtitle">Log incidents and notes during your shift</p>
+      <div class="shift-input-row">
+        <input type="text" id="shiftInput" placeholder="Add a note or incident..." />
+        <button type="button" class="btn" onclick="addShiftLog()">Add Note</button>
+      </div>
+      <div id="shiftLogs" class="shift-logs"></div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+  <script src="//code.tidio.co/dgbgv4vootrod1hujsmwgoe2vg8oniiz.js" async></script>
+</body>
+
+</body>
+</html>
