@@ -154,3 +154,5 @@ def quick_reference():
 @app.get("/")
 def root():
     return {"message": "SOC Helper API is running"}
+
+Instead of my neural network im going to use this as most complex code you write this my project soc helper
